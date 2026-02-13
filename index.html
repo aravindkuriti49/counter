@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Limit 0-10</title>
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            min-width: 280px;
+        }
+
+        h2 { margin-bottom: 5px; color: #555; }
+        p { font-size: 0.9rem; color: #888; margin-bottom: 20px; }
+
+        #display {
+            font-size: 100px;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: all 0.2s ease;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        button:active:not(:disabled) { transform: scale(0.95); }
+        
+        /* Disabled state for buttons */
+        button:disabled {
+            background: #ccc !important;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .btn-up { background: #4caf50; color: white; }
+        .btn-down { background: #f44336; color: white; }
+        .btn-reset { background: #555; color: white; }
+
+        /* Animation for hitting the limit */
+        .limit-hit {
+            animation: shake 0.2s ease-in-out;
+            color: #f44336 !important;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(5px); }
+            50% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Counter</h2>
+        <p>Limit: 0 to 10</p>
+        <div id="display">0</div>
+        <div class="controls">
+            <button id="downBtn" onclick="changeCount(-1)" class="btn-down">− 1</button>
+            <button onclick="resetCount()" class="btn-reset">Reset</button>
+            <button id="upBtn" onclick="changeCount(1)" class="btn-up">+ 1</button>
+        </div>
+    </div>
+
+    
+
+    <script>
+        let count = 0;
+        const display = document.getElementById('display');
+        const upBtn = document.getElementById('upBtn');
+        const downBtn = document.getElementById('downBtn');
+
+        function updateUI() {
+            display.textContent = count;
+            
+            // 1. Change color
+            if (count === 10) display.style.color = "#4caf50";
+            else if (count === 0) display.style.color = "#333";
+            else display.style.color = "#764ba2";
+
+            // 2. Disable/Enable buttons based on limit
+            upBtn.disabled = (count >= 10);
+            downBtn.disabled = (count <= 0);
+        }
+
+        function changeCount(amount) {
+            const nextValue = count + amount;
+
+            // Strict limit check
+            if (nextValue >= 0 && nextValue <= 10) {
+                count = nextValue;
+                updateUI();
+            } else {
+                // Visual feedback if user tries to bypass via code/fast clicks
+                display.classList.add('limit-hit');
+                setTimeout(() => display.classList.remove('limit-hit'), 200);
+            }
+        }
+
+        function resetCount() {
+            count = 0;
+            updateUI();
+        }
+
+        // Initialize UI on load
+        updateUI();
+    </script>
+</body>
+</html>
+</html>
